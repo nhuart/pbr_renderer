@@ -1,3 +1,4 @@
 build/
 google_filament/sdk/
 shaders/compiled/
+models/private/**

@@ -34,6 +34,47 @@
     },
     "meshInstances": [
         {
+            "name": "Distant jungle ridgeline behind the temple",
+            "gltf": "models/mayan_jungle_hills.glb",
+            "vertexShader": "standard",
+            "fragmentShader": "pbr",
+            "position": [0.0, -1.0, -22.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [2.4, 2.6, 1.5],
+            "metallic": 0.0,
+            "roughness": 0.95,
+            "castShadows": false,
+            "receiveShadows": false,
+            "baseColor": [0.46, 0.61, 0.55, 1.0]
+        },
+        {
+            "name": "Aztec sanctuary facing the arch along the processional axis",
+            "gltf": "models/private/aztec_temple_background.glb",
+            "vertexShader": "standard",
+            "fragmentShader": "pbr",
+            "position": [6, 0.0, -28.0],
+            "rotation": [0.0, -10.0, 0.0],
+            "scale": [0.7, 0.7, 0.7],
+            "metallic": 0.0,
+            "roughness": 0.9,
+            "castShadows": true,
+            "receiveShadows": true
+        },
+        {
+            "name": "Jungle foothills beyond the sanctuary",
+            "gltf": "models/mayan_jungle_hills.glb",
+            "vertexShader": "standard",
+            "fragmentShader": "pbr",
+            "position": [0.0, -1.8, -34.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.7, 1.1, 1.2],
+            "metallic": 0.0,
+            "roughness": 0.95,
+            "castShadows": false,
+            "receiveShadows": false,
+            "baseColor": [0.48, 0.59, 0.40, 1.0]
+        },
+        {
             "name": "Displaced forest ground",
             "gltf": "models/mayan_forest_floor.glb",
             "vertexShader": "standard",
