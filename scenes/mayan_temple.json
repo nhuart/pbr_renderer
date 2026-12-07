@@ -75,18 +75,26 @@
             "baseColor": [0.48, 0.59, 0.40, 1.0]
         },
         {
-            "name": "Displaced forest ground",
-            "gltf": "models/mayan_forest_floor.glb",
+            "name": "Forest floor",
+            "gltf": "models/mayan_clearing.glb",
             "vertexShader": "standard",
             "fragmentShader": "pbr",
             "position": [0.0, 0.0, 0.0],
-            "rotation": [0, 0.0, 0],
+            "rotation": [0.0, 0.0, 0.0],
             "scale": [1.0, 1.0, 1.0],
-            "metallic": 0.0,
-            "roughness": 0.8,
+            "castShadows": true,
+            "receiveShadows": true
+        },
+        {
+            "name": "Jungle transition",
+            "gltf": "models/mayan_foothill_transition.glb",
+            "vertexShader": "standard",
+            "fragmentShader": "pbr",
+            "position": [0.0, 0.0, 0.0],
+            "rotation": [0.0, 0.0, 0.0],
+            "scale": [1.0, 1.0, 1.0],
             "castShadows": false,
-            "receiveShadows": true,
-            "baseColor": [0.44, 0.49, 0.3, 1.0]
+            "receiveShadows": false
         },
         {
             "name": "Fitted muddy banks overlapping the paving",
