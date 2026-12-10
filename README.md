@@ -6,7 +6,9 @@ The surface rendering features are inspired by, and validated against, [Google F
 
 See the [side-by-side comparisons with Filament](results/comparison/filament_validations.html) for the (surface) rendering results.
 
-This project is still in progress and the end goal is to render a visually appealing scene that also includes volumetric effects, such as light beams, and particle effects, such as fire.
+The showcase scene below brings together the renderer's core features, including PBR materials, image-based lighting, shadow mapping, and volumetric lighting:
+
+![Mayan temple showcase scene](results/mayan_temple.png)
 
 ## Development
 
