@@ -112,20 +112,20 @@ uint32_t resolveMaterialIndex(tinygltf::Model const& model, tinygltf::Primitive 
 class ModelGeometryBuilder {
 public:
     explicit ModelGeometryBuilder(gltf::ImportedModel& output)
-            : mOutput(output) {}
+            : moutput(output) {}
 
     void append(tinygltf::Model const& model, tinygltf::Primitive const& primitive,
             glm::mat4 const& transform) {
         gltf::PrimitiveGeometry geometry(model, primitive);
         geometry.indexGeneratedTangents();
         gltf::VertexTransform vertexTransform(transform);
-        IndexRange range{ static_cast<uint32_t>(mOutput.indices.size()),
+        IndexRange range{ static_cast<uint32_t>(moutput.indices.size()),
             static_cast<uint32_t>(geometry.indexCount()) };
         appendIndexedVertices(geometry, vertexTransform);
         if (vertexTransform.reversesWinding()) {
             reverseWinding(range);
         }
-        mOutput.asset.primitives.push_back(
+        moutput.asset.primitives.push_back(
                 { range, resolveMaterialIndex(model, primitive), primitiveCenter(range) });
     }
 
@@ -138,7 +138,7 @@ private:
         glm::vec3 boundsMax(std::numeric_limits<float>::lowest());
         size_t end = size_t(range.firstIndex) + range.indexCount;
         for (size_t index = range.firstIndex; index < end; ++index) {
-            auto const& position = mOutput.vertices[mOutput.indices[index]].pos;
+            auto const& position = moutput.vertices[moutput.indices[index]].pos;
             boundsMin = glm::min(boundsMin, position);
             boundsMax = glm::max(boundsMax, position);
         }
@@ -154,21 +154,21 @@ private:
             if (index == UNMAPPED_VERTEX) {
                 auto vertex = geometry.vertices()[sourceIndex];
                 transform.apply(vertex);
-                index = static_cast<uint32_t>(mOutput.vertices.size());
-                mOutput.vertices.push_back(vertex);
+                index = static_cast<uint32_t>(moutput.vertices.size());
+                moutput.vertices.push_back(vertex);
             }
-            mOutput.indices.push_back(index);
+            moutput.indices.push_back(index);
         }
     }
 
     void reverseWinding(IndexRange range) {
         size_t end = static_cast<size_t>(range.firstIndex) + range.indexCount;
         for (size_t i = range.firstIndex; i + 2 < end; i += 3) {
-            std::swap(mOutput.indices[i + 1], mOutput.indices[i + 2]);
+            std::swap(moutput.indices[i + 1], moutput.indices[i + 2]);
         }
     }
 
-    gltf::ImportedModel& mOutput;
+    gltf::ImportedModel& moutput;
 };
 
 void reserveGeometry(tinygltf::Model const& model, std::vector<gltf::MeshInstance> const& instances,

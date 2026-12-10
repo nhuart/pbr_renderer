@@ -29,37 +29,37 @@ public:
         if (stride < elementSize || elementSize <= 0) {
             throw std::runtime_error("invalid vertex attribute layout while persisting tangents");
         }
-        mBuffer = model.buffers.at(view.buffer).data;
-        mFirstByte = view.byteOffset + accessor.byteOffset;
-        mVertexCount = accessor.count;
-        mStride = static_cast<size_t>(stride);
-        mElementSize = static_cast<size_t>(elementSize);
+        mbuffer = model.buffers.at(view.buffer).data;
+        mfirstByte = view.byteOffset + accessor.byteOffset;
+        mvertexCount = accessor.count;
+        mstride = static_cast<size_t>(stride);
+        melementSize = static_cast<size_t>(elementSize);
     }
 
     std::vector<uint8_t> copyVertices(std::span<uint32_t const> sources) const {
-        std::vector<uint8_t> bytes(sources.size() * mElementSize);
+        std::vector<uint8_t> bytes(sources.size() * melementSize);
         for (size_t i = 0; i < sources.size(); ++i) {
             auto vertex = vertexBytes(sources[i]);
-            memcpy(bytes.data() + i * mElementSize, vertex.data(), vertex.size());
+            memcpy(bytes.data() + i * melementSize, vertex.data(), vertex.size());
         }
         return bytes;
     }
 
 private:
     std::span<uint8_t const> vertexBytes(uint32_t sourceIndex) const {
-        size_t offset = mFirstByte + sourceIndex * mStride;
-        if (sourceIndex >= mVertexCount || offset > mBuffer.size() ||
-                mElementSize > mBuffer.size() - offset) {
+        size_t offset = mfirstByte + sourceIndex * mstride;
+        if (sourceIndex >= mvertexCount || offset > mbuffer.size() ||
+                melementSize > mbuffer.size() - offset) {
             throw std::runtime_error("vertex attribute is out of bounds while persisting tangents");
         }
-        return mBuffer.subspan(offset, mElementSize);
+        return mbuffer.subspan(offset, melementSize);
     }
 
-    std::span<uint8_t const> mBuffer;
-    size_t mFirstByte = 0;
-    size_t mVertexCount = 0;
-    size_t mStride = 0;
-    size_t mElementSize = 0;
+    std::span<uint8_t const> mbuffer;
+    size_t mfirstByte = 0;
+    size_t mvertexCount = 0;
+    size_t mstride = 0;
+    size_t melementSize = 0;
 };
 
 template<typename T>

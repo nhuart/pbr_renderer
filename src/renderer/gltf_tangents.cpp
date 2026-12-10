@@ -28,47 +28,47 @@ struct TangentVertexHash {
 class TangentSeamBuilder {
 public:
     explicit TangentSeamBuilder(size_t vertexCount)
-            : mHasTangent(vertexCount, false) {
-        mRemap.sources.resize(vertexCount);
-        std::iota(mRemap.sources.begin(), mRemap.sources.end(), 0);
-        mRemap.tangents.resize(vertexCount, glm::vec4(1.0f, 0.0f, 0.0f, 1.0f));
+            : mhasTangent(vertexCount, false) {
+        mremap.sources.resize(vertexCount);
+        std::iota(mremap.sources.begin(), mremap.sources.end(), 0);
+        mremap.tangents.resize(vertexCount, glm::vec4(1.0f, 0.0f, 0.0f, 1.0f));
     }
 
     gltf::TangentVertexRemap build(std::span<uint32_t const> indices,
             std::span<glm::vec4 const> cornerTangents) {
-        mRemap.indices.reserve(indices.size());
+        mremap.indices.reserve(indices.size());
         for (size_t corner = 0; corner < indices.size(); ++corner) {
-            mRemap.indices.push_back(indexFor(indices[corner], cornerTangents[corner]));
+            mremap.indices.push_back(indexFor(indices[corner], cornerTangents[corner]));
         }
-        return std::move(mRemap);
+        return std::move(mremap);
     }
 
 private:
     uint32_t indexFor(uint32_t sourceIndex, glm::vec4 const& tangent) {
-        if (!mHasTangent.at(sourceIndex)) {
-            mRemap.tangents[sourceIndex] = tangent;
-            mHasTangent[sourceIndex] = true;
+        if (!mhasTangent.at(sourceIndex)) {
+            mremap.tangents[sourceIndex] = tangent;
+            mhasTangent[sourceIndex] = true;
             return sourceIndex;
         }
-        if (mRemap.tangents[sourceIndex] == tangent) {
+        if (mremap.tangents[sourceIndex] == tangent) {
             return sourceIndex;
         }
         return splitIndexFor(sourceIndex, tangent);
     }
 
     uint32_t splitIndexFor(uint32_t sourceIndex, glm::vec4 const& tangent) {
-        auto [entry, inserted] = mSplitVertices.try_emplace(TangentVertex{ sourceIndex, tangent },
-                static_cast<uint32_t>(mRemap.sources.size()));
+        auto [entry, inserted] = msplitVertices.try_emplace(TangentVertex{ sourceIndex, tangent },
+                static_cast<uint32_t>(mremap.sources.size()));
         if (inserted) {
-            mRemap.sources.push_back(sourceIndex);
-            mRemap.tangents.push_back(tangent);
+            mremap.sources.push_back(sourceIndex);
+            mremap.tangents.push_back(tangent);
         }
         return entry->second;
     }
 
-    gltf::TangentVertexRemap mRemap;
-    std::vector<bool> mHasTangent;
-    std::unordered_map<TangentVertex, uint32_t, TangentVertexHash> mSplitVertices;
+    gltf::TangentVertexRemap mremap;
+    std::vector<bool> mhasTangent;
+    std::unordered_map<TangentVertex, uint32_t, TangentVertexHash> msplitVertices;
 };
 
 struct TangentMesh {
