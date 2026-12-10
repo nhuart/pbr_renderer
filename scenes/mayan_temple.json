@@ -1,6 +1,6 @@
 {
     "resolution": [1440, 960],
-    "ibl": "ibl/mayan_canopy",
+    "ibl": "ibl/mayan_clouds",
     "iblRotation": [-2.57, -8.41, 0.0],
     "skybox": true,
     "lights": [
@@ -8,18 +8,51 @@
             "type": "directional",
             "direction": [0.46429553, 0.34937568, -0.81385889],
             "color": [1.0, 0.79, 0.49],
-            "intensity": 110000,
+            "intensity": 13000
+        },
+        {
+            "type": "spot",
+            "position": [7.3, 11.0, -9.0],
+            "direction": [-9.0, -10.5, 15.0],
+            "color": [1.0, 0.76, 0.40],
+            "intensity": 82000000,
+            "innerConeAngle": 15.0,
+            "outerConeAngle": 24.0,
+            "range": 40.0,
             "castShadow": true,
             "shadowType": "pcf",
-            "shadowBias": 0.00015
+            "shadowBias": 0.000015
         },
         {
             "type": "directional",
             "direction": [-0.2, 0.6, 0.9],
             "color": [0.67, 0.78, 0.68],
-            "intensity": 35000
+            "intensity": 14500
+        },
+        {
+            "type": "spot",
+            "position": [12.0, 14.0, -14.0],
+            "direction": [-8.0, -9.5, -13.0],
+            "color": [1.0, 0.78, 0.45],
+            "intensity": 25000000,
+            "innerConeAngle": 22.0,
+            "outerConeAngle": 38.0,
+            "range": 32.0,
+            "castShadow": false
         }
     ],
+    "volumetric": {
+        "density": 0.025,
+        "absorption": 0.12,
+        "scattering": 0.88,
+        "anisotropy": 0.6,
+        "maxDistance": 46.0,
+        "steps": 256,
+        "bounds": {
+            "min": [-31.0, -2.0, -25.0],
+            "max": [31.0, 23.0, 15.0]
+        }
+    },
     "camera": {
         "target": [0.2, 2.5, -9],
         "azimuth": 90.0,
@@ -34,18 +67,18 @@
     },
     "meshInstances": [
         {
-            "name": "Distant jungle ridgeline behind the temple",
+            "name": "Limestone ridges framing the sanctuary",
             "gltf": "models/mayan_jungle_hills.glb",
             "vertexShader": "standard",
             "fragmentShader": "pbr",
-            "position": [0.0, -1.0, -22.0],
+            "position": [0.0, -1.0, -5.0],
             "rotation": [0.0, 0.0, 0.0],
-            "scale": [2.4, 2.6, 1.5],
+            "scale": [2.05, 2.95, 1.18],
             "metallic": 0.0,
             "roughness": 0.95,
             "castShadows": false,
             "receiveShadows": false,
-            "baseColor": [0.46, 0.61, 0.55, 1.0]
+            "baseColor": [0.43, 0.58, 0.47, 1.0]
         },
         {
             "name": "Aztec sanctuary facing the arch along the processional axis",
@@ -61,18 +94,42 @@
             "receiveShadows": true
         },
         {
-            "name": "Jungle foothills beyond the sanctuary",
+            "name": "Blue-green ridge beyond the valley",
             "gltf": "models/mayan_jungle_hills.glb",
             "vertexShader": "standard",
             "fragmentShader": "pbr",
-            "position": [0.0, -1.8, -34.0],
+            "position": [14.0, -3.0, -23.0],
             "rotation": [0.0, 0.0, 0.0],
-            "scale": [1.7, 1.1, 1.2],
+            "scale": [2.5, 2.7, 1.4],
             "metallic": 0.0,
             "roughness": 0.95,
             "castShadows": false,
             "receiveShadows": false,
-            "baseColor": [0.48, 0.59, 0.40, 1.0]
+            "baseColor": [0.48, 0.68, 0.70, 1.0]
+        },
+        {
+            "name": "West foothill banyan", "gltf": "models/tree_gn.glb",
+            "vertexShader": "standard", "fragmentShader": "pbr",
+            "position": [-15.0, -0.3, -29.0], "rotation": [0, 31, 0], "scale": [0.43, 0.54, 0.43],
+            "castShadows": false, "receiveShadows": false
+        },
+        {
+            "name": "West clearing canopy", "gltf": "models/tree_gn.glb",
+            "vertexShader": "standard", "fragmentShader": "pbr",
+            "position": [-11.0, -0.25, -24.5], "rotation": [0, 217, 0], "scale": [0.27, 0.32, 0.27],
+            "castShadows": false, "receiveShadows": false
+        },
+        {
+            "name": "East foothill canopy below the sun gap", "gltf": "models/tree_gn.glb",
+            "vertexShader": "standard", "fragmentShader": "pbr",
+            "position": [13.0, -0.3, -20.5], "rotation": [0, 78, 0], "scale": [0.46, 0.58, 0.46],
+            "castShadows": false, "receiveShadows": false
+        },
+        {
+            "name": "East clearing canopy screening the sunlight", "gltf": "models/tree_gn.glb",
+            "vertexShader": "standard", "fragmentShader": "pbr",
+            "position": [9.25, -0.3, -7.0], "rotation": [0, 146, 0], "scale": [0.36, 0.57, 0.36],
+            "castShadows": true, "receiveShadows": true
         },
         {
             "name": "Forest floor",
