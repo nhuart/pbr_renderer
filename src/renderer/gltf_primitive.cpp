@@ -37,11 +37,11 @@ public:
         }
         auto const& accessor = model.accessors[attribute->second];
         auto const& bufferView = model.bufferViews[accessor.bufferView];
-        mBytes = accessorData(model, accessor);
-        mStride = bufferView.byteStride ? bufferView.byteStride : Components * sizeof(float);
+        mbytes = accessorData(model, accessor);
+        mstride = bufferView.byteStride ? bufferView.byteStride : Components * sizeof(float);
     }
 
-    bool hasValues() const { return mBytes != nullptr; }
+    bool hasValues() const { return mbytes != nullptr; }
 
     glm::vec<Components, float> read(size_t index) const {
         glm::vec<Components, float> value(0.0f);
@@ -49,14 +49,14 @@ public:
             return value;
         }
         for (glm::length_t component = 0; component < Components; ++component) {
-            value[component] = readAt<float>(mBytes + index * mStride, component);
+            value[component] = readAt<float>(mbytes + index * mstride, component);
         }
         return value;
     }
 
 private:
-    uint8_t const* mBytes = nullptr;
-    size_t mStride = 0;
+    uint8_t const* mbytes = nullptr;
+    size_t mstride = 0;
 };
 
 bool hasNormalizedColorComponents(tinygltf::Accessor const& accessor) {
@@ -97,29 +97,29 @@ public:
         }
         auto const& accessor = model.accessors.at(entry->second);
         validateColorAccessor(accessor);
-        mComponentType = accessor.componentType;
-        mComponents = accessor.type == TINYGLTF_TYPE_VEC4 ? 4 : 3;
-        mBytes = accessorData(model, accessor);
-        mStride = accessor.ByteStride(model.bufferViews.at(accessor.bufferView));
+        mcomponentType = accessor.componentType;
+        mcomponents = accessor.type == TINYGLTF_TYPE_VEC4 ? 4 : 3;
+        mbytes = accessorData(model, accessor);
+        mstride = accessor.ByteStride(model.bufferViews.at(accessor.bufferView));
     }
 
     glm::vec4 read(size_t index) const {
         glm::vec4 color(1.0f);
-        if (!mBytes) {
+        if (!mbytes) {
             return color;
         }
-        auto const* bytes = mBytes + index * mStride;
-        for (int component = 0; component < mComponents; ++component) {
-            color[component] = readColorComponent(bytes, component, mComponentType);
+        auto const* bytes = mbytes + index * mstride;
+        for (int component = 0; component < mcomponents; ++component) {
+            color[component] = readColorComponent(bytes, component, mcomponentType);
         }
         return color;
     }
 
 private:
-    uint8_t const* mBytes = nullptr;
-    size_t mStride = 0;
-    int mComponents = 0;
-    int mComponentType = 0;
+    uint8_t const* mbytes = nullptr;
+    size_t mstride = 0;
+    int mcomponents = 0;
+    int mcomponentType = 0;
 };
 
 tinygltf::NormalTextureInfo const* normalTexture(tinygltf::Model const& model,
@@ -135,63 +135,63 @@ class TextureCoordinates {
 public:
     TextureCoordinates(tinygltf::Model const& model, tinygltf::Primitive const& primitive,
             TextureReference reference)
-            : mAttributeName("TEXCOORD_" + std::to_string(reference.texCoord)),
-              mValues(model, primitive, mAttributeName) {}
+            : mattributeName("TEXCOORD_" + std::to_string(reference.texCoord)),
+              mvalues(model, primitive, mattributeName) {}
 
     void requireValues(TextureReference reference, char const* purpose) const {
-        if (reference.hasTexture() && !mValues.hasValues()) {
-            throw std::runtime_error(std::string(purpose) + " mapping requires " + mAttributeName);
+        if (reference.hasTexture() && !mvalues.hasValues()) {
+            throw std::runtime_error(std::string(purpose) + " mapping requires " + mattributeName);
         }
     }
 
     void requireNormalMapping(TextureReference reference, bool hasNormals) const {
-        if (reference.hasTexture() && (!mValues.hasValues() || !hasNormals)) {
-            throw std::runtime_error("normal mapping requires normals and " + mAttributeName);
+        if (reference.hasTexture() && (!mvalues.hasValues() || !hasNormals)) {
+            throw std::runtime_error("normal mapping requires normals and " + mattributeName);
         }
     }
 
-    glm::vec2 read(size_t index) const { return mValues.read(index); }
+    glm::vec2 read(size_t index) const { return mvalues.read(index); }
 
 private:
-    std::string mAttributeName;
-    FloatAttribute<2> mValues;
+    std::string mattributeName;
+    FloatAttribute<2> mvalues;
 };
 
 class PrimitiveVertexReader {
 public:
     PrimitiveVertexReader(tinygltf::Model const& model, tinygltf::Primitive const& primitive,
             MaterialDefinition const& material)
-            : mPositions(model, primitive, "POSITION"),
-              mNormals(model, primitive, "NORMAL"),
-              mTangents(model, primitive, "TANGENT"),
-              mColors(model, primitive),
-              mBaseColorUVs(model, primitive, material.baseColorTexture),
-              mNormalUVs(model, primitive, material.normalTexture),
-              mSpecularGlossinessUVs(model, primitive, material.specularGlossinessTexture) {
-        mBaseColorUVs.requireValues(material.baseColorTexture, "base-color");
-        mSpecularGlossinessUVs.requireValues(material.specularGlossinessTexture,
+            : mpositions(model, primitive, "POSITION"),
+              mnormals(model, primitive, "NORMAL"),
+              mtangents(model, primitive, "TANGENT"),
+              mcolors(model, primitive),
+              mbaseColorUVs(model, primitive, material.baseColorTexture),
+              mnormalUVs(model, primitive, material.normalTexture),
+              mspecularGlossinessUVs(model, primitive, material.specularGlossinessTexture) {
+        mbaseColorUVs.requireValues(material.baseColorTexture, "base-color");
+        mspecularGlossinessUVs.requireValues(material.specularGlossinessTexture,
                 "specular/glossiness");
-        mNormalUVs.requireNormalMapping(material.normalTexture, mNormals.hasValues());
+        mnormalUVs.requireNormalMapping(material.normalTexture, mnormals.hasValues());
     }
 
     Vertex read(size_t index) const {
-        return { .pos = mPositions.read(index),
-            .color = mColors.read(index),
-            .texCoord = mBaseColorUVs.read(index),
-            .normal = mNormals.read(index),
-            .tangent = mTangents.read(index),
-            .normalTexCoord = mNormalUVs.read(index),
-            .specularTexCoord = mSpecularGlossinessUVs.read(index) };
+        return { .pos = mpositions.read(index),
+            .color = mcolors.read(index),
+            .texCoord = mbaseColorUVs.read(index),
+            .normal = mnormals.read(index),
+            .tangent = mtangents.read(index),
+            .normalTexCoord = mnormalUVs.read(index),
+            .specularTexCoord = mspecularGlossinessUVs.read(index) };
     }
 
 private:
-    FloatAttribute<3> mPositions;
-    FloatAttribute<3> mNormals;
-    FloatAttribute<4> mTangents;
-    ColorAttribute mColors;
-    TextureCoordinates mBaseColorUVs;
-    TextureCoordinates mNormalUVs;
-    TextureCoordinates mSpecularGlossinessUVs;
+    FloatAttribute<3> mpositions;
+    FloatAttribute<3> mnormals;
+    FloatAttribute<4> mtangents;
+    ColorAttribute mcolors;
+    TextureCoordinates mbaseColorUVs;
+    TextureCoordinates mnormalUVs;
+    TextureCoordinates mspecularGlossinessUVs;
 };
 
 std::vector<Vertex> readPrimitiveVertices(tinygltf::Model const& model,
