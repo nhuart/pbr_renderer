@@ -6,7 +6,7 @@ The surface rendering features are inspired by, and validated against, [Google F
 
 See the [side-by-side comparisons with Filament](results/comparison/filament_validations.html) for the (surface) rendering results.
 
-The showcase scene below brings together the renderer's core features, including PBR materials, image-based lighting, shadow mapping, and volumetric lighting:
+The showcase scene below brings together the renderer's core features, including PBR materials, image-based lighting, ground-truth ambient occlusion, shadow mapping, and volumetric lighting:
 
 ![Mayan temple showcase scene](results/mayan_temple.png)
 

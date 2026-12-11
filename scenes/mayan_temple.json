@@ -53,6 +53,16 @@
             "max": [31.0, 23.0, 15.0]
         }
     },
+    "gtao": {
+        "radius": 1.0,
+        "thicknessHeuristic": 0.004,
+        "power": 2.0,
+        "intensity": 1.0,
+        "stepCount": 3,
+        "directionCount": 4,
+        "kernelRadius": 11,
+        "depthThreshold": 0.05
+    },
     "camera": {
         "target": [0.2, 2.5, -9],
         "azimuth": 90.0,
